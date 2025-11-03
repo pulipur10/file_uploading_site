@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./backend
+    container_name: BTB
+    env_file:
+      - ./backend/.env.example
+    volumes:
+      - ./backend/uploads:/usr/src/app/uploads
+      - ./backend/logs:/usr/src/app/logs
+      - ./backend/data:/usr/src/app/data
+    ports:
+      - "8080:8080"
+    networks:
+      - eccnet
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    environment:
+      - NEXT_PUBLIC_API_BASE=http://localhost:8080
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    networks:
+      - eccnet
+
+networks:
+  eccnet:
+    driver: bridge
